@@ -1,0 +1,15 @@
+---
+# CyberChef only serves static files; its pod never needs to open a
+# connection itself. Replies to incoming requests are still allowed.
+# yaml-language-server: $schema=https://homelab-schemas-epg.pages.dev/cilium.io/ciliumnetworkpolicy_v2.json
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: ${APP}-deny-egress
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: ${APP}
+  egressDeny:
+    - toEntities:
+        - all
