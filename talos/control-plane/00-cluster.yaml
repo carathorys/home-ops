@@ -26,6 +26,12 @@ certExtraSANs:
 extraArgs:
   # https://kubernetes.io/docs/tasks/extend-kubernetes/configure-aggregation-layer/
   enable-aggregator-routing: "true"
+# Uses 1.2-2 GiB (peaks near 3 GiB); the 512Mi default made the scheduler
+# overestimate free memory. No limit, so spikes can't OOM-kill it.
+resources:
+  requests:
+    cpu: 200m
+    memory: 2Gi
 ---
 apiVersion: v1alpha1
 kind: KubeControllerManagerConfig
