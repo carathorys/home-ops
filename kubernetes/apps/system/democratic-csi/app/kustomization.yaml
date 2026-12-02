@@ -6,3 +6,5 @@ resources:
   - iscsi-driver-config.yaml
   - helmrepository.yaml
   - helmrelease.yaml
+  - iscsi-nvme-driver-config.yaml
+  - helmrelease-nvme.yaml

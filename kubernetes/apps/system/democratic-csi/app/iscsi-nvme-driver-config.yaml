@@ -1,0 +1,45 @@
+---
+# Driver config for the "iscsi-nvme" storage class: same NAS and iSCSI
+# portal as iscsi-driver-config.yaml, but volumes live on the "nvme" pool.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: iscsi-nvme-driver-config
+stringData:
+  driver-config-file.yaml: |
+    driver: freenas-api-iscsi
+    httpConnection:
+      allowInsecure: true
+      apiKey: ${ADMIN_API_KEY}
+      host: nas.${SECRET_DOMAIN}
+      port: 80
+      protocol: http
+    instance_id: null
+    iscsi:
+      targetPortal: "nas.${SECRET_DOMAIN}:3260"
+      targetPortals: []
+      interface:
+      namePrefix: csi-
+      nameSuffix: "-nvme"
+      targetGroups:
+        - targetGroupPortalGroup: 1
+          targetGroupInitiatorGroup: 1
+          targetGroupAuthType: None
+          targetGroupAuthGroup:
+      extentCommentTemplate: "{{ parameters.[csi.storage.k8s.io/pvc/namespace] }}/{{ parameters.[csi.storage.k8s.io/pvc/name] }}"
+      extentInsecureTpc: true
+      extentXenCompat: false
+      extentRpm: "SSD"
+      extentBlocksize: 512
+      extentAvailThreshold: 0
+    zfs:
+      datasetParentName: nvme/volumes
+      detachedSnapshotsDatasetParentName: nvme/snapshots
+      zvolCompression:
+      zvolDedup:
+      zvolEnableReservation: true
+      zvolBlocksize:
+      datasetProperties:
+        "org.freenas:description": "{{ parameters.[csi.storage.k8s.io/pvc/namespace] }}/{{ parameters.[csi.storage.k8s.io/pvc/name] }}"
+      snapshotProperties:
+        "org.freenas:key": "SOME_KEY_VALUE"
