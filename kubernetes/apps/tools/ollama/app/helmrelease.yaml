@@ -132,6 +132,7 @@ spec:
         globalMounts:
           - path: /dev/shm
       data:
-        type: emptyDir
+        type: persistentVolumeClaim
+        existingClaim: ${APP}
         globalMounts:
           - path: /root/.ollama

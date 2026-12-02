@@ -1,0 +1,13 @@
+---
+# Downloaded models; on NVMe so loading a model into the GPU is fast
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: ${APP}
+spec:
+  storageClassName: iscsi-nvme
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 128Gi
