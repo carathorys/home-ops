@@ -1,6 +1,6 @@
 ---
 # cnpg's retentionPolicy only applies to barman, so volume snapshot backups are pruned here.
-# Deleting a Backup's VolumeSnapshot deletes the ZFS snapshot on the NAS (VolumeSnapshotClass iscsi: deletionPolicy Delete).
+# Deleting a Backup's VolumeSnapshot deletes the ZFS snapshot on the NAS (VolumeSnapshotClasses iscsi/iscsi-nvme: deletionPolicy Delete).
 # yaml-language-server: $schema=https://raw.githubusercontent.com/yannh/kubernetes-json-schema/refs/heads/master/v1.35.1-standalone-strict/serviceaccount-v1.json
 apiVersion: v1
 kind: ServiceAccount

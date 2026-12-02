@@ -32,8 +32,8 @@ spec:
       onlineConfiguration:
         waitForArchive: true
         immediateCheckpoint: true
-      className: iscsi
-      walClassName: iscsi
+      className: iscsi-nvme
+      walClassName: iscsi-nvme
       # deleting a Backup also deletes its snapshot (pruned by backup-pruner.yaml)
       snapshotOwnerReference: backup
   postgresql:
