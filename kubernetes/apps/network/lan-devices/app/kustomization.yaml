@@ -1,0 +1,11 @@
+---
+# Devices outside the cluster, served on envoy-internal under the cluster's
+# wildcard certificate, so they get trusted HTTPS and LAN DNS names.
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ./pikvm.yaml
+  - ./nanokvm.yaml
+  - ./pve.yaml
+  - ./adguard.yaml

@@ -13,6 +13,10 @@ spec:
       imageRegistry: mirror.gcr.io
     config:
       envoyGateway:
+        # Backend resources: routes to devices outside the cluster
+        # (see kubernetes/apps/network/lan-devices)
+        extensionApis:
+          enableBackend: true
         provider:
           type: Kubernetes
           kubernetes:
