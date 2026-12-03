@@ -9,3 +9,4 @@ resources:
   - ./nanokvm.yaml
   - ./pve.yaml
   - ./adguard.yaml
+  - ./otgw.yaml
