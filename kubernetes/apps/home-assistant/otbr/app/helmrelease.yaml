@@ -1,10 +1,11 @@
 ---
 # OpenThread Border Router for Home Assistant, talking to the SLZB-MR5U's
 # Thread radio (RCP) over TCP. It runs on the host network (it creates the
-# wpan0 interface and routes IPv6 between Thread and the LAN), always on the
-# node running Home Assistant: its REST API has no authentication, so it only
-# listens on 127.0.0.1, where Home Assistant (also host network) reaches it as
-# http://127.0.0.1:8081.
+# wpan0 interface and routes IPv6 between Thread and the LAN), on any node.
+# Home Assistant reaches its REST API through the Service:
+# http://otbr.home-assistant.svc.cluster.local:8081
+# The REST API has no authentication and, on the host network, also listens
+# on the node's LAN address.
 # yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/refs/heads/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
@@ -35,15 +36,6 @@ spec:
         pod:
           hostNetwork: true
           dnsPolicy: ClusterFirstWithHostNet
-          affinity:
-            podAffinity:
-              requiredDuringSchedulingIgnoredDuringExecution:
-                - topologyKey: kubernetes.io/hostname
-                  namespaces: ["home-assistant"]
-                  labelSelector:
-                    matchLabels:
-                      app.kubernetes.io/name: home-assistant
-                      app.kubernetes.io/controller: main
         containers:
           main:
             image:
@@ -61,7 +53,7 @@ spec:
               # SMLIGHT network radios run without hardware flow control
               OTBR_RCP_ADDITIONAL_ARGS: ""
               OTBR_BACKBONE_IF: bond0
-              OTBR_REST_LISTEN_ADDRESS: 127.0.0.1
+              OTBR_REST_LISTEN_ADDRESS: 0.0.0.0
               OTBR_REST_LISTEN_PORT: "8081"
               OTBR_WEB_ENABLE: "0"
             probes:
@@ -86,6 +78,13 @@ spec:
                 memory: 256Mi
                 # /dev/net/tun for wpan0 (generic-device-plugin)
                 devic.es/tun: 1
+    service:
+      main:
+        controller: main
+        ports:
+          http:
+            port: 8081
+            protocol: TCP
     persistence:
       data:
         type: persistentVolumeClaim
