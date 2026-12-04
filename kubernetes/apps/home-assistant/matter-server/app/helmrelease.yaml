@@ -31,6 +31,13 @@ spec:
         pod:
           hostNetwork: true
           dnsPolicy: ClusterFirstWithHostNet
+          # the image runs as 1000:1000; give it the data volume
+          securityContext:
+            runAsUser: 1000
+            runAsGroup: 1000
+            runAsNonRoot: true
+            fsGroup: 1000
+            fsGroupChangePolicy: OnRootMismatch
           affinity:
             podAffinity:
               requiredDuringSchedulingIgnoredDuringExecution:
