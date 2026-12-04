@@ -35,6 +35,13 @@ spec:
       # one Immich ML + one microservices, or two media servers.
       # Units only steer placement; they don't limit actual GPU use.
       # (Ollama and Immich ML are kept off hummianet by node affinity.)
+      # TUN/TAP (requested as "devic.es/tun"), e.g. the Thread border
+      # router's wpan0 interface, without privileged mode
+      - name: tun
+        groups:
+          - count: 10
+            paths:
+              - path: /dev/net/tun
       - name: dri
         groups:
           - count: 10
