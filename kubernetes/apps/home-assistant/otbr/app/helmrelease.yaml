@@ -1,0 +1,94 @@
+---
+# OpenThread Border Router for Home Assistant, talking to the SLZB-MR5U's
+# Thread radio (RCP) over TCP. It runs on the host network (it creates the
+# wpan0 interface and routes IPv6 between Thread and the LAN), always on the
+# node running Home Assistant: its REST API has no authentication, so it only
+# listens on 127.0.0.1, where Home Assistant (also host network) reaches it as
+# http://127.0.0.1:8081.
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/refs/heads/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: ${APP}
+spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: app-template
+  maxHistory: 3
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  uninstall:
+    keepHistory: false
+  values:
+    controllers:
+      main:
+        replicas: 1
+        strategy: Recreate
+        annotations:
+          reloader.stakater.com/auto: "true"
+        pod:
+          hostNetwork: true
+          dnsPolicy: ClusterFirstWithHostNet
+          affinity:
+            podAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                - topologyKey: kubernetes.io/hostname
+                  namespaces: ["home-assistant"]
+                  labelSelector:
+                    matchLabels:
+                      app.kubernetes.io/name: home-assistant
+                      app.kubernetes.io/controller: main
+        containers:
+          main:
+            image:
+              # renovate: datasource=docker depName=bnutzer/otbr-tcp
+              repository: bnutzer/otbr-tcp
+              tag: v2-20261130@sha256:1e157be11128edabdc2f1b6f8a3f3c75caedbbbea9824735a774a97ba4c6ec11
+            envFrom:
+              # RCP_HOST (the SLZB-MR5U's address)
+              - secretRef:
+                  name: otbr-rcp
+            env:
+              TZ: Europe/Budapest
+              # radio 2 of the SLZB-MR5U (radio 1, the Zigbee coordinator, is 6638)
+              RCP_PORT: "7638"
+              # SMLIGHT network radios run without hardware flow control
+              OTBR_RCP_ADDITIONAL_ARGS: ""
+              OTBR_BACKBONE_IF: bond0
+              OTBR_REST_LISTEN_ADDRESS: 127.0.0.1
+              OTBR_REST_LISTEN_PORT: "8081"
+              OTBR_WEB_ENABLE: "0"
+            probes:
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  exec:
+                    command: ["wrap-ot-ctl", "state"]
+                  initialDelaySeconds: 90
+                  periodSeconds: 30
+                  timeoutSeconds: 5
+                  failureThreshold: 3
+            securityContext:
+              capabilities:
+                add: ["NET_ADMIN", "NET_RAW"]
+            resources:
+              requests:
+                cpu: 10m
+                memory: 64Mi
+              limits:
+                memory: 256Mi
+                # /dev/net/tun for wpan0 (generic-device-plugin)
+                devic.es/tun: 1
+    persistence:
+      data:
+        type: persistentVolumeClaim
+        existingClaim: ${APP}
+        globalMounts:
+          - path: /var/lib/thread

@@ -7,6 +7,8 @@ components:
   - ../../components/common
 resources:
   - ./home-assistant/ks.yaml
+  - ./matter-server/ks.yaml
   - ./mosquitto/ks.yaml
+  - ./otbr/ks.yaml
   - ./persistent-volume-claims/ks.yaml
   - ./zigbee2mqtt/ks.yaml
