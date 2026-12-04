@@ -10,3 +10,4 @@ resources:
   - ./pve.yaml
   - ./adguard.yaml
   - ./otgw.yaml
+  - ./slzb.yaml
