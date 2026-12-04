@@ -23,11 +23,10 @@ spec:
     controllers:
       main:
         replicas: 1
+        # never two zigbee2mqtt instances talking to the coordinator at once
+        strategy: Recreate
         annotations:
           reloader.stakater.com/auto: "true"
-        pod:
-          nodeSelector:
-            feature.node.kubernetes.io/zigbee: "true"
         initContainers:
           install-mosquitto:
             image:
@@ -69,15 +68,21 @@ spec:
                   timeoutSeconds: 5
                   failureThreshold: 3
             securityContext:
-              privileged: true
               runAsUser: ${APP_UID}
               runAsGroup: ${APP_GID}
+              allowPrivilegeEscalation: false
+              capabilities: { drop: ["ALL"] }
             image:
               # renovate: datasource=docker depName=ghcr.io/koenkk/zigbee2mqtt
               repository: ghcr.io/koenkk/zigbee2mqtt
               tag: 2.14.4
+            envFrom:
+              # ZIGBEE2MQTT_CONFIG_SERIAL_PORT (the SLZB-MR5U's TCP address)
+              - secretRef:
+                  name: zigbee2mqtt-coordinator
             env:
               TZ: "Europe/Budapest"
+              ZIGBEE2MQTT_CONFIG_SERIAL_ADAPTER: ember
               Z2M_WATCHDOG: 0.5,3,6,15,30,45,60
               ZIGBEE2MQTT_DATA: /zigbee2mqtt
               ZIGBEE2MQTT_CONFIG_ADVANCED_LOG_LEVEL: info
@@ -121,14 +126,6 @@ spec:
               - identifier: main
                 port: *httpPort
     persistence:
-      zigbee-device:
-        type: hostPath
-        hostPath: /dev/ttyACM0
-        advancedMounts:
-          main:
-            main:
-              - path: /dev/ttyACM0
-                readOnly: false
       mosquitto-tools:
         type: emptyDir
         globalMounts:
