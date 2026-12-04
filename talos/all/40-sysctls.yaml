@@ -10,3 +10,11 @@ params:
   net.ipv4.neigh.default.gc_thresh3: "16384" # Prevent ARP cache overflows
   net.ipv4.tcp_slow_start_after_idle: "0" # Preserve congestion window after idle
   user.max_user_namespaces: "11255" # User Namespaces
+  # Thread border router (OTBR, host network): route IPv6 between the Thread
+  # mesh (wpan0) and the LAN; forwarding needs accept_ra=2 to keep taking
+  # router advertisements, and the route-info options accept the Thread
+  # prefixes other border routers announce
+  net.ipv6.conf.all.forwarding: "1"
+  net.ipv6.conf.bond0.accept_ra: "2"
+  net.ipv6.conf.bond0.accept_ra_rt_info_max_plen: "64"
+  net.ipv6.conf.bond0.accept_ra_from_local: "1"
