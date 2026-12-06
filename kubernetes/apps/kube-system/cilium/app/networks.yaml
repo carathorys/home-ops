@@ -5,8 +5,11 @@ metadata:
   name: pool
 spec:
   allowFirstLastIPs: "No"
+  # Keep clear of the router, node IPs (192.168.20.x) and the Talos API VIP
+  # (192.168.0.99): L2 announcements would hijack any of them.
   blocks:
-    - cidr: "192.168.0.0/16"
+    - cidr: "192.168.1.0/24"
+    - cidr: "192.168.2.0/24"
 ---
 apiVersion: cilium.io/v2alpha1
 kind: CiliumL2AnnouncementPolicy
