@@ -29,7 +29,7 @@ spec:
             image:
               # renovate: datasource=docker depName=ghcr.io/linuxserver/jellyfin
               repository: ghcr.io/linuxserver/jellyfin
-              tag: 12.0ubu2604-ls48
+              tag: 12.4ubu2604-ls62
             env:
               TZ: "Europe/Budapest"
               PUID: ${APP_UID}
