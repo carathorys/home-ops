@@ -44,7 +44,7 @@ spec:
             image:
               # renovate: datasource=docker depName=ollama/ollama
               repository: ollama/ollama
-              tag: rocm
+              tag: 0.40.21-rocm
               pullPolicy: Always
             command:
               - /bin/bash

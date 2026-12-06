@@ -1,6 +1,10 @@
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
-  extends: ["github>home-operations/renovate-presets#12.0.0"],
+  extends: [
+    "github>home-operations/renovate-presets#12.0.0",
+    // CNPG Cluster `imageName:` (vectorchord); apps presets float unless tagged
+    "github>home-operations/renovate-presets//apps/cnpg.json5#12.0.0",
+  ],
   schedule: ["every weekend"],
   lockFileMaintenance: {
     enabled: true,
@@ -13,10 +17,31 @@
   },
   packageRules: [
     {
+      // Covers: v2.17.0-ls228, 12.0ubu2604-ls48, 5.3.1_v2.1.3-ls491 (qbittorrent: libtorrent
+      // version suffix), 5.1.4-r3-ls453, 7.0.3.10918-ls329, 1.43.6.11212-fa660d0cd-ls336.
+      // patch and the git hash must stay optional, or tags without them become invalid
+      // and Renovate silently drops the dependency.
       description: "LinuxServer.io versioning",
-      versioning:
-        "regex:^v?(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)((\\.|-r)(?<build>\\d+))?(ubu\\d{2,4})?(-?(?<hash>[\\da-fA-F]+))-ls(?<revision>\\d+)$",
+      versioning: "regex:^v?(?<major>\\d+)\\.(?<minor>\\d+)(\\.(?<patch>\\d+))?((\\.|-r)(?<build>\\d+))?(_v\\d+\\.\\d+\\.\\d+)?(ubu\\d{2,4})?(-(?<hash>[\\da-fA-F]{7,}))?-ls(?<revision>\\d+)$",
       matchPackageNames: ["/^(gh|ls)cr\\.io\\/linuxserver\\//"],
+    },
+    {
+      description: "CNPG vectorchord: '<pg major>.<pg minor>-<vchord semver>'",
+      matchDatasources: ["docker"],
+      matchPackageNames: ["ghcr.io/tensorchord/cloudnative-vectorchord"],
+      versioning: "regex:^(?<major>\\d+)\\.(?<minor>\\d+)-(?<patch>\\d+)\\.(?<build>\\d+)\\.(?<revision>\\d+)$",
+    },
+    {
+      description: "PostgreSQL major upgrades need the CNPG major-upgrade procedure, not a Renovate PR",
+      matchPackageNames: ["ghcr.io/tensorchord/cloudnative-vectorchord"],
+      matchUpdateTypes: ["major"],
+      enabled: false,
+    },
+    {
+      description: "otbr-tcp dated tags 'v<N>-<YYYYMMDD>'",
+      matchDatasources: ["docker"],
+      matchPackageNames: ["bnutzer/otbr-tcp"],
+      versioning: "regex:^v(?<major>\\d+)-(?<minor>\\d{8})$",
     },
     {
       description: "GitHub Actions Group",

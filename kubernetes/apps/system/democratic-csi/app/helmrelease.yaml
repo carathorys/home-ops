@@ -26,8 +26,10 @@ spec:
   values:
     controller:
       driver:
-        image:
-          tag: next
+        image: &driverImage
+          registry: ghcr.io/democratic-csi/democratic-csi
+          # renovate: datasource=docker depName=ghcr.io/democratic-csi/democratic-csi
+          tag: v1.9.5
     csiDriver:
       name: iscsi
     driver:
@@ -37,25 +39,25 @@ spec:
       existingConfigSecret: iscsi-driver-config
     node:
       driver:
+        image: *driverImage
         extraEnv:
           - name: ISCSIADM_HOST_STRATEGY
             value: nsenter
           - name: ISCSIADM_HOST_PATH
             value: /usr/local/sbin/iscsiadm
         iscsiDirHostPath: /var/iscsi
-        iscsiDirHostPathType: ''
+        iscsiDirHostPathType: ""
       hostPID: true
     storageClasses:
       - allowVolumeExpansion: true
         defaultClass: false
         name: iscsi
         parameters:
-          detachedVolumesFromSnapshots: 'false'
+          detachedVolumesFromSnapshots: "false"
           fsType: ext4
         reclaimPolicy: Delete
         volumeBindingMode: Immediate
     volumeSnapshotClasses:
       - name: iscsi
         parameters:
-          detachedSnapshots: 'false'
-
+          detachedSnapshots: "false"

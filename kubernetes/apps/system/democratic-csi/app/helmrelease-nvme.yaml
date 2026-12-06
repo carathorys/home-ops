@@ -30,8 +30,10 @@ spec:
   values:
     controller:
       driver:
-        image:
-          tag: next
+        image: &driverImage
+          registry: ghcr.io/democratic-csi/democratic-csi
+          # renovate: datasource=docker depName=ghcr.io/democratic-csi/democratic-csi
+          tag: v1.9.5
     csiDriver:
       name: iscsi-nvme
     driver:
@@ -40,6 +42,7 @@ spec:
       existingConfigSecret: iscsi-nvme-driver-config
     node:
       driver:
+        image: *driverImage
         extraEnv:
           - name: ISCSIADM_HOST_STRATEGY
             value: nsenter
