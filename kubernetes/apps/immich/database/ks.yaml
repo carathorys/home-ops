@@ -20,7 +20,7 @@ spec:
   prune: true
   retryInterval: 2m
   dependsOn:
-    - name: external-secrets
+    - name: immich-external-secrets
       namespace: immich
     - name: democratic-csi
       namespace: system

@@ -16,8 +16,6 @@ spec:
     name: flux-system
     namespace: flux-system
   dependsOn:
-    - name: external-secrets
-      namespace: secrets
     - name: secrets
       namespace: media
     - name: persistent-volume-claims
