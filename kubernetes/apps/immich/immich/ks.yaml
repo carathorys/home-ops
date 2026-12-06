@@ -59,6 +59,8 @@ spec:
   dependsOn:
     - name: external-secrets
       namespace: secrets
+    - name: immich-secrets
+      namespace: immich
     - name: persistent-volume-claims
       namespace: immich
     - name: postgres-cluster
