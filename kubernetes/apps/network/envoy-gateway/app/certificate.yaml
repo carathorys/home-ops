@@ -12,7 +12,10 @@ spec:
     name: letsencrypt-production
     kind: ClusterIssuer
   privateKey:
-    algorithm: ECDSA
+    algorithm: RSA
+    size: 4096
+    # a new key with every renewal
+    rotationPolicy: Always
   secretName: "${SECRET_DOMAIN/./-}-production-tls"
   usages:
     - digital signature
