@@ -144,5 +144,15 @@ spec:
         createdb: false
         passwordSecret:
           name: gitea-user
+      # home-assistant
+      - connectionLimit: -1
+        ensure: present
+        name: homeassistant
+        comment: Home Assistant recorder user
+        login: true
+        superuser: false
+        createdb: false
+        passwordSecret:
+          name: home-assistant-user
   monitoring:
     enablePodMonitor: true
