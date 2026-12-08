@@ -36,7 +36,7 @@ spec:
             image:
               # renovate: datasource=docker depName=ghcr.io/linuxserver/jackett
               repository: ghcr.io/linuxserver/jackett
-              tag: v0.25.103-ls58
+              tag: v0.25.109-ls59
             env:
               TZ: "Europe/Budapest"
               PUID: ${APP_UID}
