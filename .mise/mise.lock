@@ -61,7 +61,7 @@ url = "https://github.com/cloudflare/cloudflared/releases/download/2026.12.0/clo
 url_api = "https://api.github.com/repos/cloudflare/cloudflared/releases/assets/827678431"
 
 [[tools.flux2]]
-version = "2.10.1"
+version = "2.10.2"
 backend = "aqua:fluxcd/flux2"
 specifiers = ["2.10.1"]
 
@@ -119,7 +119,7 @@ url_api = "https://api.github.com/repos/cli/cli/releases/assets/829690939"
 provenance = "github-attestations"
 
 [[tools."github:cloudnative-pg/cloudnative-pg"]]
-version = "1.30.2"
+version = "1.31.0"
 backend = "github:cloudnative-pg/cloudnative-pg"
 specifiers = ["v1.30.2"]
 
