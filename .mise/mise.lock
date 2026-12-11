@@ -63,31 +63,31 @@ url_api = "https://api.github.com/repos/cloudflare/cloudflared/releases/assets/8
 [[tools.flux2]]
 version = "2.10.2"
 backend = "aqua:fluxcd/flux2"
-specifiers = ["2.10.1"]
+specifiers = ["2.10.2"]
 
 [tools.flux2."platforms.linux-arm64"]
-checksum = "sha256:da18ddb25c9614405d9e2f13ad014fd660bfcbe7218674cabf9325db73f811e2"
+checksum = "sha256:08465ab8689552fa14cf595e83ce643f2a8576eb8b01251d7d7e5604302a82c6"
 checksum_source = "mise-versions"
-url = "https://github.com/fluxcd/flux2/releases/download/v2.10.1/flux_2.10.1_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/fluxcd/flux2/releases/assets/771871016"
+url = "https://github.com/fluxcd/flux2/releases/download/v2.10.2/flux_2.10.2_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/fluxcd/flux2/releases/assets/860545803"
 
 [tools.flux2."platforms.linux-x64"]
-checksum = "sha256:967365ff84aabc97871827ff33713ef0c09f62dd83c18759e3a5e39adcea9285"
+checksum = "sha256:bb8d4e122bbd22224ecbbd519e0ef65d74e2468410f4293ad56926d1db769544"
 checksum_source = "mise-versions"
-url = "https://github.com/fluxcd/flux2/releases/download/v2.10.1/flux_2.10.1_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/fluxcd/flux2/releases/assets/771871002"
+url = "https://github.com/fluxcd/flux2/releases/download/v2.10.2/flux_2.10.2_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/fluxcd/flux2/releases/assets/860545804"
 
 [tools.flux2."platforms.macos-arm64"]
-checksum = "sha256:c0a8dc285c568905ae38e25074985f3181c82a3c8d66316959561f27a626909d"
+checksum = "sha256:2528aa7412f54b4db95526ced887439d4900487b65ffecd772d08d6cf9016ca1"
 checksum_source = "mise-versions"
-url = "https://github.com/fluxcd/flux2/releases/download/v2.10.1/flux_2.10.1_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/fluxcd/flux2/releases/assets/771871028"
+url = "https://github.com/fluxcd/flux2/releases/download/v2.10.2/flux_2.10.2_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/fluxcd/flux2/releases/assets/860545793"
 
 [tools.flux2."platforms.macos-x64"]
-checksum = "sha256:0e083b1a53887ffee1624c67de74eea3ed9d7fd0215efb4b4090c8cc97abb824"
+checksum = "sha256:f3b20a5e38f493e392ecf470614ec14a5b75612e00eaafe5cadf6fe8310e8926"
 checksum_source = "mise-versions"
-url = "https://github.com/fluxcd/flux2/releases/download/v2.10.1/flux_2.10.1_darwin_amd64.tar.gz"
-url_api = "https://api.github.com/repos/fluxcd/flux2/releases/assets/771871014"
+url = "https://github.com/fluxcd/flux2/releases/download/v2.10.2/flux_2.10.2_darwin_amd64.tar.gz"
+url_api = "https://api.github.com/repos/fluxcd/flux2/releases/assets/860545789"
 
 [[tools.gh]]
 version = "2.107.0"
@@ -121,31 +121,31 @@ provenance = "github-attestations"
 [[tools."github:cloudnative-pg/cloudnative-pg"]]
 version = "1.31.0"
 backend = "github:cloudnative-pg/cloudnative-pg"
-specifiers = ["v1.30.2"]
+specifiers = ["v1.31.0"]
 
 [tools."github:cloudnative-pg/cloudnative-pg"."platforms.linux-arm64"]
-checksum = "sha256:2882241ec1e2ba8ed32a7a3735de278adb34349b570729b8bb867eedc1f57e64"
+checksum = "sha256:c84e4dfe7b2b36a6444920ab6d7c14a6da96ebd3c274c92593bbb5dcdab68f49"
 checksum_source = "mise-versions"
-url = "https://github.com/cloudnative-pg/cloudnative-pg/releases/download/v1.30.2/kubectl-cnpg_1.30.2_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/cloudnative-pg/cloudnative-pg/releases/assets/758814502"
+url = "https://github.com/cloudnative-pg/cloudnative-pg/releases/download/v1.31.0/kubectl-cnpg_1.31.0_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/cloudnative-pg/cloudnative-pg/releases/assets/860083595"
 
 [tools."github:cloudnative-pg/cloudnative-pg"."platforms.linux-x64"]
-checksum = "sha256:a926584a2506f2beff624af03d22eb742d6227e259e364e603ea2f88a791a507"
+checksum = "sha256:b2da505c3d06dc0bf6149fa69bc20aca96ec4ad2c6a8c53bbc7c0ba110ce3fe3"
 checksum_source = "mise-versions"
-url = "https://github.com/cloudnative-pg/cloudnative-pg/releases/download/v1.30.2/kubectl-cnpg_1.30.2_linux_x86_64.tar.gz"
-url_api = "https://api.github.com/repos/cloudnative-pg/cloudnative-pg/releases/assets/758814501"
+url = "https://github.com/cloudnative-pg/cloudnative-pg/releases/download/v1.31.0/kubectl-cnpg_1.31.0_linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/cloudnative-pg/cloudnative-pg/releases/assets/860083591"
 
 [tools."github:cloudnative-pg/cloudnative-pg"."platforms.macos-arm64"]
-checksum = "sha256:0861f0176fef5985765c72c5afd25928b335c6aebd3b8b4afce6fb44f2b2fe16"
+checksum = "sha256:c8ba9908f561d67ae8ff7eba541fcdf513282154ceefb3439f62356f67955440"
 checksum_source = "mise-versions"
-url = "https://github.com/cloudnative-pg/cloudnative-pg/releases/download/v1.30.2/kubectl-cnpg_1.30.2_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/cloudnative-pg/cloudnative-pg/releases/assets/758814500"
+url = "https://github.com/cloudnative-pg/cloudnative-pg/releases/download/v1.31.0/kubectl-cnpg_1.31.0_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/cloudnative-pg/cloudnative-pg/releases/assets/860083601"
 
 [tools."github:cloudnative-pg/cloudnative-pg"."platforms.macos-x64"]
-checksum = "sha256:2f6d388f8f1df6b8d4dd2504cecb9dc894645c22e8abe79c00a50fe770fcfa8c"
+checksum = "sha256:08d9f902783b75c0e5f4955be5b5438d17d1a9151b43b51410e7f39bf0126145"
 checksum_source = "mise-versions"
-url = "https://github.com/cloudnative-pg/cloudnative-pg/releases/download/v1.30.2/kubectl-cnpg_1.30.2_darwin_x86_64.tar.gz"
-url_api = "https://api.github.com/repos/cloudnative-pg/cloudnative-pg/releases/assets/758814503"
+url = "https://github.com/cloudnative-pg/cloudnative-pg/releases/download/v1.31.0/kubectl-cnpg_1.31.0_darwin_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/cloudnative-pg/cloudnative-pg/releases/assets/860083586"
 
 [[tools."github:postfinance/topf"]]
 version = "0.6.2"
