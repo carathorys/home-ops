@@ -10,6 +10,6 @@ spec:
     mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
     operation: copy
   ref:
-    tag: 3.2.1
+    tag: 3.2.2
   # grafana/helm-charts' tempo charts are deprecated; maintained here now
   url: oci://ghcr.io/grafana-community/helm-charts/tempo
