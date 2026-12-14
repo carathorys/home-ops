@@ -421,6 +421,9 @@ This flexibility allows you to integrate seamlessly with a range of DNS solution
 
 ### Secrets
 
+For backing up and rotating this repository's SOPS age key, see
+[docs/sops-key-management.md](docs/sops-key-management.md).
+
 SOPS is an excellent tool for managing secrets in a GitOps workflow. However, it can become cumbersome when rotating secrets or maintaining a single source of truth for secret items.
 
 For a more streamlined approach to those issues, consider [External Secrets](https://external-secrets.io/latest/). This tool allows you to move away from SOPs and leverage an external provider for managing your secrets. External Secrets supports a wide range of providers, from cloud-based solutions to self-hosted options.
