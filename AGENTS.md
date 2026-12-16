@@ -140,7 +140,7 @@ CNPG cannot shrink volumes. Dragonfly (operator in `dbms`) provides Redis-compat
 ## CI and dependency updates
 
 - **Flate** (`.github/workflows/flate.yaml`) renders the whole Flux tree offline on every PR that touches `kubernetes/` and compares it with `main`, using `.flate/supply.yaml`. Run it locally with `flate test all -p ./kubernetes/flux/cluster` (add `--base origin/main` for the CI mode).
-    - Known false alarm (flate 0.8.1+, upstream issue home-operations/flate#1774): PRs touching apps that depend on `postgres-cluster` or the external-secrets stack fail with `OCIRepository dbms/cloudnative-pg` / `secrets/external-secrets` "no status reported". It is not caused by the PR.
+    - The action is held at v0.8.0: flate 0.8.1+ has a regression (upstream issue home-operations/flate#1774) where PRs touching apps that depend on `postgres-cluster` or the external-secrets stack fail with `OCIRepository dbms/cloudnative-pg` / `secrets/external-secrets` "no status reported". The `flate-pin-hold` rule in `.renovaterc.json5` keeps the pin, and the weekly `Flate unpin` workflow (`.github/workflows/flate-unpin.yaml`) opens a PR bumping the pin and removing the hold once #1774 is closed and a release notes mention it.
 - **Renovate** (`.renovaterc.json5`) opens update PRs (weekend schedule) for images, charts, mise tools and actions.
 
 ## Debugging tips

@@ -49,6 +49,14 @@
       groupName: "github-actions",
       minimumReleaseAge: "3 days",
     },
+    // flate-pin-hold:start
+    {
+      description: "Hold flate action at v0.8.0: 0.8.1+ fails on substituteFrom (home-operations/flate#1774); flate-unpin.yaml lifts this hold",
+      matchManagers: ["github-actions"],
+      matchPackageNames: ["/^home-operations\\/flate/"],
+      enabled: false,
+    },
+    // flate-pin-hold:end
     {
       description: "Mise Tools Group",
       matchManagers: ["mise"],

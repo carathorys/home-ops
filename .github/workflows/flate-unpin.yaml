@@ -1,0 +1,93 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+name: "Flate unpin"
+
+# Lifts the v0.8.0 flate action hold (see flate-pin-hold in .renovaterc.json5)
+# once home-operations/flate#1774 is closed AND a release notes mention it.
+# If a release fixes the issue without noting it, this never fires; unpin manually.
+
+on:
+  schedule:
+    - cron: "30 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  unpin:
+    name: Flate unpin check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check issue and latest release
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          state=$(gh issue view 1774 --repo home-operations/flate --json state --jq .state)
+          if [ "$state" != "CLOSED" ]; then
+            echo "home-operations/flate#1774 is still open; nothing to do"
+            echo "act=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          version=$(gh api repos/home-operations/flate/releases/latest --jq .tag_name)
+          version=${version#v}
+          current=$(sed -n 's|.*home-operations/flate/action@[^ ]* # v\([0-9.]*\).*|\1|p' .github/workflows/flate.yaml)
+          oldest=$(printf '%s\n%s\n' "$current" "$version" | sort -V | head -1)
+          if [ "$oldest" != "$current" ]; then
+            echo "latest release v$version is not newer than pinned v$current; nothing to do"
+            echo "act=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if ! gh api "repos/home-operations/flate/releases/tags/v$version" --jq .body | grep -q "1774"; then
+            echo "v$version does not mention #1774 in its notes; waiting for a release that does"
+            echo "act=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          sha=$(gh api "repos/home-operations/flate/git/ref/tags/v$version" --jq .object.sha)
+          {
+            echo "act=true"
+            echo "current=$current"
+            echo "version=$version"
+            echo "sha=$sha"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Open unpin PR
+        if: steps.check.outputs.act == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CURRENT: ${{ steps.check.outputs.current }}
+          VERSION: ${{ steps.check.outputs.version }}
+          SHA: ${{ steps.check.outputs.sha }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$VERSION" =~ ^[0-9.]+$ ]] || [[ ! "$SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "refusing to proceed with unexpected version or SHA" >&2
+            exit 1
+          fi
+          branch="ci/flate-unpin-v${VERSION}"
+          if [ "$(gh pr list --head "$branch" --state open --json number --jq length)" -gt 0 ]; then
+            echo "open PR for $branch already exists"
+            exit 0
+          fi
+          git switch -c "$branch"
+          sed -i "s|uses: home-operations/flate/action@[^ ]* # v.*|uses: home-operations/flate/action@${SHA} # v${VERSION}|" .github/workflows/flate.yaml
+          sed -i '/# flate-pin-note/d' .github/workflows/flate.yaml
+          sed -i '/\/\/ flate-pin-hold:start/,/\/\/ flate-pin-hold:end/d' .renovaterc.json5
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "ci(github-action): update action home-operations/flate (v${CURRENT} ➔ v${VERSION})"
+          git push -u origin "$branch"
+          gh pr create \
+            --title "ci(github-action): update action home-operations/flate (v${CURRENT} ➔ v${VERSION})" \
+            --body "home-operations/flate#1774 is closed and v${VERSION} notes mention it, so the v0.8.0 hold can be lifted.
+
+          Bumps the pin and removes the \`flate-pin-hold\` rule from \`.renovaterc.json5\`. Review the [release notes](https://github.com/home-operations/flate/releases/tag/v${VERSION}) before merging; the flate CI job does not run on this PR (it only triggers on \`kubernetes/**\` changes), so verify locally with \`mise exec -- flate test all -p ./kubernetes/flux/cluster\` if in doubt."

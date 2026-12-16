@@ -40,7 +40,8 @@ jobs:
           fetch-depth: 0
 
       - name: Install Flate
-        uses: home-operations/flate/action@618e44b5785f81a16f64217f0323f0934d638580 # v0.8.2
+        # flate-pin-note: held at v0.8.0; 0.8.1+ hits home-operations/flate#1774. See flate-pin-hold in .renovaterc.json5 and flate-unpin.yaml.
+        uses: home-operations/flate/action@4e07f351352d235a335e5a1f0a088eab7ec40997 # v0.8.0
 
       - name: Run Flate
         id: flate
