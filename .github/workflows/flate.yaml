@@ -44,6 +44,8 @@ jobs:
 
       - name: Run Flate
         id: flate
+        env:
+          FLATE_SUPPLY: ./.flate/supply.yaml
         run: flate test all -p ./kubernetes/flux/cluster
 
   success:
