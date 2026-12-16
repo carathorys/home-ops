@@ -1,0 +1,215 @@
+# Placeholder values for flate (FLATE_SUPPLY), so it can render offline
+# without the SOPS-encrypted or ExternalSecret-created Secrets.
+# Only fake values belong here.
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-secrets
+  namespace: auth
+stringData:
+  SECRET_DOMAIN: example.com
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-secrets
+  namespace: cert-manager
+stringData:
+  SECRET_DOMAIN: example.com
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-secrets
+  namespace: dbms
+stringData:
+  SECRET_DOMAIN: example.com
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-secrets
+  namespace: default
+stringData:
+  SECRET_DOMAIN: example.com
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-secrets
+  namespace: flux-system
+stringData:
+  SECRET_DOMAIN: example.com
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-secrets
+  namespace: home-assistant
+stringData:
+  SECRET_DOMAIN: example.com
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-secrets
+  namespace: immich
+stringData:
+  SECRET_DOMAIN: example.com
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-secrets
+  namespace: kube-system
+stringData:
+  SECRET_DOMAIN: example.com
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-secrets
+  namespace: media
+stringData:
+  SECRET_DOMAIN: example.com
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-secrets
+  namespace: network
+stringData:
+  SECRET_DOMAIN: example.com
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-secrets
+  namespace: observability
+stringData:
+  SECRET_DOMAIN: example.com
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-secrets
+  namespace: secrets
+stringData:
+  SECRET_DOMAIN: example.com
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-secrets
+  namespace: system
+stringData:
+  SECRET_DOMAIN: example.com
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-secrets
+  namespace: tools
+stringData:
+  SECRET_DOMAIN: example.com
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: auth-cluster-secrets
+  namespace: auth
+stringData: {}
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: postgres-secrets
+  namespace: dbms
+stringData:
+  POSTGRES_SUPER_PASS: placeholder
+  RADARR_USERNAME: radarr
+  RADARR_PASSWORD: placeholder
+  RADARR_DATABASE: radarr
+  SONARR_USERNAME: sonarr
+  SONARR_PASSWORD: placeholder
+  SONARR_DATABASE: sonarr
+  JELLYSEERR_USERNAME: jellyseerr
+  JELLYSEERR_PASSWORD: placeholder
+  JELLYSEERR_DATABASE: jellyseerr
+  AUTHENTIK_DB_PASSWORD: placeholder
+  IMMICH_DB_PASSWORD: placeholder
+  TANKSTAT_DB_PASSWORD: placeholder
+  GITEA_DB_PASSWORD: placeholder
+  HOME_ASSISTANT_DB_PASSWORD: placeholder
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: zigbee2mqtt-secrets
+  namespace: home-assistant
+stringData:
+  Z2M_HEALTH_CHECK_USER: placeholder
+  Z2M_HEALTH_CHECK_PASS: placeholder
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: immich-secrets
+  namespace: immich
+stringData: {}
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: composed-secret
+  namespace: immich
+stringData:
+  IMMICH_CONFIG: placeholder
+  OIDC_CLIENT_ID: placeholder
+  OIDC_CLIENT_SECRET: placeholder
+  OIDC_ISSUER_URL: https://auth.example.com/application/o/immich/
+  REDIS_HOSTNAME: redis.example.com
+  REDIS_PORT: "6379"
+  REDIS_DBINDEX: "0"
+  REDIS_PASSWORD: placeholder
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: media-cluster-secrets
+  namespace: media
+stringData: {}
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: qui-secret
+  namespace: media
+stringData:
+  QUI_OIDC_CLIENT_ID: placeholder
+  QUI_OIDC_CLIENT_SECRET: placeholder
+  QUI_OIDC_ISSUER: https://auth.example.com/application/o/qui/
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: lan-devices-secrets
+  namespace: network
+stringData:
+  ADGUARD_ADDRESS: 0.0.0.1
+  NANOKVM_ADDRESS: 0.0.0.2
+  OTGW_ADDRESS: 0.0.0.3
+  PIKVM_ADDRESS: 0.0.0.4
+  PVE_ADDRESS: 0.0.0.5
+  SLZB_ADDRESS: 0.0.0.6
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: democratic-csi-external-secrets
+  namespace: system
+stringData:
+  ADMIN_API_KEY: placeholder
+  DATA_SET_PATH: pool/volumes
+  SNAPSHOTS_PATH: pool/snapshots
