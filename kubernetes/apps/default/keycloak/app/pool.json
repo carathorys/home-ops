@@ -35,12 +35,78 @@
       "implicitFlowEnabled": false,
       "directAccessGrantsEnabled": false,
       "serviceAccountsEnabled": false,
-      "redirectUris": [
-        "${OKTA_REDIRECT_URI}",
-        "http://localhost:8081/realms/broker/broker/idp2/endpoint"
-      ],
+      "redirectUris": ["${OKTA_REDIRECT_URI}"],
       "attributes": { "post.logout.redirect.uris": "+" },
       "defaultClientScopes": ["basic", "profile", "email"]
+    },
+    {
+      "clientId": "${OKTA_SAML_AUDIENCE_URI}",
+      "name": "okta saml",
+      "protocol": "saml",
+      "enabled": true,
+      "redirectUris": ["${OKTA_SAML_ACS_URL}"],
+      "frontchannelLogout": false,
+      "attributes": {
+        "saml_assertion_consumer_url_post": "${OKTA_SAML_ACS_URL}",
+        "saml.force.post.binding": "true",
+        "saml.authnstatement": "true",
+        "saml.server.signature": "true",
+        "saml.assertion.signature": "true",
+        "saml.client.signature": "false",
+        "saml.encrypt": "false",
+        "saml.signature.algorithm": "RSA_SHA256",
+        "saml_name_id_format": "email",
+        "saml_force_name_id_format": "true"
+      },
+      "protocolMappers": [
+        {
+          "name": "email",
+          "protocol": "saml",
+          "protocolMapper": "saml-user-property-mapper",
+          "config": {
+            "user.attribute": "email",
+            "attribute.name": "email",
+            "attribute.nameformat": "Basic"
+          }
+        },
+        {
+          "name": "firstName",
+          "protocol": "saml",
+          "protocolMapper": "saml-user-property-mapper",
+          "config": {
+            "user.attribute": "firstName",
+            "attribute.name": "firstName",
+            "attribute.nameformat": "Basic"
+          }
+        },
+        {
+          "name": "lastName",
+          "protocol": "saml",
+          "protocolMapper": "saml-user-property-mapper",
+          "config": {
+            "user.attribute": "lastName",
+            "attribute.name": "lastName",
+            "attribute.nameformat": "Basic"
+          }
+        }
+      ]
     }
-  ]
+  ],
+  "components": {
+    "org.keycloak.keys.KeyProvider": [
+      {
+        "name": "pinned-rsa",
+        "providerId": "rsa",
+        "subComponents": {},
+        "config": {
+          "priority": ["200"],
+          "enabled": ["true"],
+          "active": ["true"],
+          "algorithm": ["RS256"],
+          "privateKey": ["${PINNED_RSA_PRIVATE_KEY}"],
+          "certificate": ["${PINNED_RSA_CERTIFICATE}"]
+        }
+      }
+    ]
+  }
 }
