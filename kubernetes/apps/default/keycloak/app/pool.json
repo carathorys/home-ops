@@ -1,0 +1,46 @@
+{
+  "realm": "pool",
+  "enabled": true,
+  "sslRequired": "external",
+  "users": [
+    {
+      "username": "alice",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "alice@example.test",
+      "firstName": "Alice",
+      "lastName": "Example",
+      "credentials": [{ "type": "password", "value": "alice", "temporary": false }]
+    },
+    {
+      "username": "bob",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "bob@example.test",
+      "firstName": "Bob",
+      "lastName": "Example",
+      "credentials": [{ "type": "password", "value": "bob", "temporary": false }]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "idp1-broker",
+      "name": "idp1 broker",
+      "protocol": "openid-connect",
+      "enabled": true,
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${IDP1_CLIENT_SECRET}",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "${OKTA_REDIRECT_URI}",
+        "http://localhost:8081/realms/broker/broker/idp2/endpoint"
+      ],
+      "attributes": { "post.logout.redirect.uris": "+" },
+      "defaultClientScopes": ["basic", "profile", "email"]
+    }
+  ]
+}

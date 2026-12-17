@@ -1,0 +1,133 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/refs/heads/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: ${APP}
+spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: app-template
+  maxHistory: 3
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  uninstall:
+    keepHistory: false
+  values:
+    controllers:
+      main:
+        replicas: 1
+        strategy: Recreate
+        annotations:
+          # secret change -> restart -> realm re-imported (dev DB is ephemeral)
+          reloader.stakater.com/auto: "true"
+        pod:
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+        containers:
+          main:
+            image:
+              # renovate: datasource=docker depName=quay.io/keycloak/keycloak
+              repository: quay.io/keycloak/keycloak
+              tag: 26.8.3@sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222
+            # dev mode: in-container H2 DB, pool realm imported on every start
+            args: ["start-dev", "--import-realm"]
+            env:
+              TZ: Europe/Budapest
+              KC_HOSTNAME: https://idp.${SECRET_DOMAIN}
+              KC_PROXY_HEADERS: xforwarded
+              KC_HTTP_ENABLED: "true"
+              KC_HEALTH_ENABLED: "true"
+              KC_BOOTSTRAP_ADMIN_USERNAME: admin
+            # KC_BOOTSTRAP_ADMIN_PASSWORD, IDP1_CLIENT_SECRET, OKTA_REDIRECT_URI
+            envFrom:
+              - secretRef:
+                  name: keycloak-secret
+            probes:
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /health/ready
+                    port: &mgmt 9000
+                  periodSeconds: 10
+                  timeoutSeconds: 5
+                  failureThreshold: 30
+              liveness: &probes
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /health/live
+                    port: *mgmt
+                  periodSeconds: 10
+                  timeoutSeconds: 5
+                  failureThreshold: 3
+              readiness:
+                <<: *probes
+                spec:
+                  httpGet:
+                    path: /health/ready
+                    port: *mgmt
+                  periodSeconds: 10
+                  timeoutSeconds: 5
+                  failureThreshold: 3
+            resources:
+              requests:
+                cpu: 100m
+                memory: 512Mi
+              limits:
+                memory: 1536Mi
+    service:
+      main:
+        ports:
+          http:
+            port: &port 8080
+            protocol: TCP
+    route:
+      # LAN: everything, incl. admin console (k8s-gateway pins idp.* to envoy-internal)
+      internal:
+        hostnames: ["idp.${SECRET_DOMAIN}"]
+        parentRefs:
+          - name: envoy-internal
+            namespace: network
+            sectionName: https
+        rules:
+          - backendRefs:
+              - identifier: main
+                port: *port
+      # Internet (Cloudflare tunnel): only the pool realm + static resources;
+      # /admin and /realms/master 404 from outside
+      external:
+        hostnames: ["idp.${SECRET_DOMAIN}"]
+        parentRefs:
+          - name: envoy-external
+            namespace: network
+            sectionName: https
+        rules:
+          - matches:
+              - path:
+                  type: PathPrefix
+                  value: /realms/pool
+              - path:
+                  type: PathPrefix
+                  value: /resources
+            backendRefs:
+              - identifier: main
+                port: *port
+    persistence:
+      realm:
+        type: configMap
+        name: keycloak-realm
+        globalMounts:
+          - path: /opt/keycloak/data/import/pool.json
+            subPath: pool.json
+            readOnly: true

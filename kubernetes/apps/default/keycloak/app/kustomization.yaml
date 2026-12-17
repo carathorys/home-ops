@@ -1,0 +1,17 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ./keycloak-secret.sops.yaml
+  - ./helmrelease.yaml
+configMapGenerator:
+  - name: keycloak-realm
+    files:
+      - ./pool.json
+    options:
+      disableNameSuffixHash: true
+      annotations:
+        # ${...} in pool.json are Keycloak import placeholders (resolved from
+        # env at startup), not Flux variables
+        kustomize.toolkit.fluxcd.io/substitute: disabled
