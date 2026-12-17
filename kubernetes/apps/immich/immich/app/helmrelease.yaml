@@ -44,7 +44,7 @@ spec:
             image:
               # renovate: datasource=docker depName=ghcr.io/immich-app/immich-server
               repository: ghcr.io/immich-app/immich-server
-              tag: v3.4.2@sha256:fc880c1bf665b4aab1e74c15e56ab871225989cd546536e6b77e771869af06bd
+              tag: v3.4.3@sha256:28d427a66d98fd2812211fb596639eab213d3450472b458601cf8de8d2e81440
             envFrom:
               - secretRef:
                   name: *secret
@@ -110,7 +110,7 @@ spec:
             image:
               # renovate: datasource=docker depName=ghcr.io/immich-app/immich-server
               repository: ghcr.io/immich-app/immich-server
-              tag: v3.4.2@sha256:fc880c1bf665b4aab1e74c15e56ab871225989cd546536e6b77e771869af06bd
+              tag: v3.4.3@sha256:28d427a66d98fd2812211fb596639eab213d3450472b458601cf8de8d2e81440
             envFrom:
               - secretRef:
                   name: *secret
@@ -173,7 +173,7 @@ spec:
               # renovate: datasource=docker depName=ghcr.io/immich-app/immich-machine-learning
               repository: ghcr.io/immich-app/immich-machine-learning
               # ROCm variant (AMD iGPU); needs ~35 GiB of node disk
-              tag: v3.4.2-rocm
+              tag: v3.4.3-rocm
             env:
               # 780M (gfx1103) and 890M (gfx1150) run as gfx1100, as for
               # Ollama
