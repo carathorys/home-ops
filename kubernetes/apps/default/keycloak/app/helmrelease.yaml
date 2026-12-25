@@ -36,7 +36,7 @@ spec:
             image:
               # renovate: datasource=docker depName=quay.io/keycloak/keycloak
               repository: quay.io/keycloak/keycloak
-              tag: 26.8.3@sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222
+              tag: 26.8.4@sha256:d6fa62cdbf02f731d58ecc23d26dc90d3696a7bd839d6452189ad19b454bb165
             # dev mode: in-container H2 DB, pool realm imported on every start
             args: ["start-dev", "--import-realm"]
             env:
