@@ -41,7 +41,7 @@ spec:
             image:
               # renovate: datasource=docker depName=bnutzer/otbr-tcp
               repository: bnutzer/otbr-tcp
-              tag: v2-20261215@sha256:863b1fb7c1adff10089d6aacce0a40ad16925b68d4e1031a97b299bbdc98fafb
+              tag: v2-20261221@sha256:73ab4f4a0f2714dcbeacb1b8aef52d72b32f9b6d9a38daecd6fd8329949c6130
             envFrom:
               # RCP_HOST (the SLZB-MR5U's address)
               - secretRef:
