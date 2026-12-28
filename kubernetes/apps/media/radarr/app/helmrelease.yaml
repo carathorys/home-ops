@@ -36,7 +36,7 @@ spec:
             image:
               # renovate: datasource=docker depName=ghcr.io/linuxserver/radarr
               repository: ghcr.io/linuxserver/radarr
-              tag: 7.1.2.11103-ls332
+              tag: 7.1.2.11103-ls333
             env:
               TZ: "Europe/Budapest"
               PUID: ${APP_UID}
