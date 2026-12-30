@@ -25,11 +25,6 @@ spec:
     keepHistory: false
   values:
     global:
-      tolerations:
-        - key: home-ops/uplink
-          operator: Equal
-          value: wifi
-          effect: NoSchedule
       env:
         - name: AUTHENTIK_POSTGRESQL__HOST
           valueFrom:
@@ -65,15 +60,6 @@ spec:
       log_level: debug
     server:
       replicas: 1
-      affinity:
-        nodeAffinity:
-          preferredDuringSchedulingIgnoredDuringExecution:
-            - weight: 100
-              preference:
-                matchExpressions:
-                  - key: home-ops/uplink
-                    operator: In
-                    values: ["wifi"]
       service:
         type: LoadBalancer
       metrics:
@@ -108,12 +94,3 @@ spec:
                   port: 80
     worker:
       replicas: 1
-      affinity:
-        nodeAffinity:
-          preferredDuringSchedulingIgnoredDuringExecution:
-            - weight: 100
-              preference:
-                matchExpressions:
-                  - key: home-ops/uplink
-                    operator: In
-                    values: ["wifi"]

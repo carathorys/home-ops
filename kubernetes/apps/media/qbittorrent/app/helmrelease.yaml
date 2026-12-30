@@ -27,20 +27,6 @@ spec:
         annotations:
           reloader.stakater.com/auto: "true"
         pod:
-          tolerations:
-            - key: home-ops/uplink
-              operator: Equal
-              value: wifi
-              effect: NoSchedule
-          affinity:
-            nodeAffinity:
-              preferredDuringSchedulingIgnoredDuringExecution:
-                - weight: 100
-                  preference:
-                    matchExpressions:
-                      - key: home-ops/uplink
-                        operator: In
-                        values: ["wifi"]
           # Name resolution only through gluetun's own DNS server (DNS over TLS
           # inside the tunnel), so tracker lookups can't leak via cluster DNS.
           # qBittorrent needs no cluster names; don't add containers that do.
@@ -66,7 +52,7 @@ spec:
               TZ: "Europe/Budapest"
               VPN_SERVICE_PROVIDER: protonvpn
               VPN_TYPE: wireguard
-              # The nodes' kernels provide WireGuard (Talos: built in, Pis: module), so no /dev/net/tun needed
+              # Talos' kernel has WireGuard built in, so no /dev/net/tun needed
               WIREGUARD_IMPLEMENTATION: kernelspace
               VPN_INTERFACE: tun0
               SERVER_COUNTRIES: Hungary

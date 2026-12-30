@@ -48,11 +48,6 @@ spec:
         iscsiDirHostPath: /var/iscsi
         iscsiDirHostPathType: ""
       hostPID: true
-      tolerations:
-        - key: home-ops/uplink
-          operator: Equal
-          value: wifi
-          effect: NoSchedule
     storageClasses:
       - allowVolumeExpansion: true
         defaultClass: false
