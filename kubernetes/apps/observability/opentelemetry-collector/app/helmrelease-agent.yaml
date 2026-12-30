@@ -24,6 +24,12 @@ spec:
   values:
     mode: daemonset
     fullnameOverride: otel-agent
+    # also on the Wi-Fi Raspberry Pis
+    tolerations:
+      - key: home-ops/uplink
+        operator: Equal
+        value: wifi
+        effect: NoSchedule
     image:
       repository: ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-k8s
     presets:

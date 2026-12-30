@@ -25,12 +25,11 @@ defaultPodOptions:
 Good candidates are light apps with an arm64 image. Volumes from the `iscsi` class work, but a Wi-Fi
 outage freezes the app until the connection is back.
 
-`iscsi-nvme` volumes don't work on the Pis. The OpenTelemetry agent doesn't run there, so logs of pods
-on a Pi don't reach Loki.
+`iscsi-nvme` volumes don't work on the Pis.
 
 ## Who manages what
 
-- **Flux** manages everything inside Kubernetes. Cilium, Spegel, node-exporter and the `iscsi`
+- **Flux** manages everything inside Kubernetes. Cilium, Spegel, node-exporter, the OpenTelemetry agent and the `iscsi`
   driver start on a Pi by themselves.
 - **You** manage the operating system, containerd and the kubelet on the Pi.
 - **topf/Talos** know nothing about the Pis. Don't add them to `talos/topf.yaml`; `just talos …`
