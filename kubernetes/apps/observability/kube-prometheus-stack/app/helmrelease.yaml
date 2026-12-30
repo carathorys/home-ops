@@ -223,6 +223,9 @@ spec:
           - memory-snapshot-on-shutdown
         retention: 14d
         retentionSize: 50GB
+        # too heavy for the Raspberry Pis
+        nodeSelector:
+          kubernetes.io/arch: amd64
         resources:
           requests:
             cpu: 100m

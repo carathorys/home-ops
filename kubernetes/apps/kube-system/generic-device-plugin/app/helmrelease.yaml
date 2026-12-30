@@ -54,3 +54,18 @@ spec:
           - count: 10
             paths:
               - path: /dev/kfd
+  # Not on the Raspberry Pis: they also have a renderD128, which would attract
+  # the media servers and Immich. The chart has no nodeSelector value.
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              group: apps
+              version: v1
+              kind: DaemonSet
+              name: generic-device-plugin
+            patch: |
+              - op: add
+                path: /spec/template/spec/nodeSelector
+                value:
+                  kubernetes.io/arch: amd64
