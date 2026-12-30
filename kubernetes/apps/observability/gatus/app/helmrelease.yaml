@@ -79,6 +79,20 @@ spec:
               limits:
                 memory: 256Mi
         pod:
+          tolerations:
+            - key: home-ops/uplink
+              operator: Equal
+              value: wifi
+              effect: NoSchedule
+          affinity:
+            nodeAffinity:
+              preferredDuringSchedulingIgnoredDuringExecution:
+                - weight: 100
+                  preference:
+                    matchExpressions:
+                      - key: home-ops/uplink
+                        operator: In
+                        values: ["wifi"]
           securityContext:
             runAsUser: 2000
             runAsGroup: 2000

@@ -25,6 +25,21 @@ spec:
         strategy: Recreate
         annotations:
           reloader.stakater.com/auto: "true"
+        pod:
+          tolerations:
+            - key: home-ops/uplink
+              operator: Equal
+              value: wifi
+              effect: NoSchedule
+          affinity:
+            nodeAffinity:
+              preferredDuringSchedulingIgnoredDuringExecution:
+                - weight: 100
+                  preference:
+                    matchExpressions:
+                      - key: home-ops/uplink
+                        operator: In
+                        values: ["wifi"]
         containers:
           main:
             image:
