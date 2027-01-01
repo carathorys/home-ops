@@ -75,7 +75,7 @@ spec:
             image:
               # renovate: datasource=docker depName=ghcr.io/koenkk/zigbee2mqtt
               repository: ghcr.io/koenkk/zigbee2mqtt
-              tag: 2.14.4
+              tag: 2.15.0
             envFrom:
               # ZIGBEE2MQTT_CONFIG_SERIAL_PORT (the SLZB-MR5U's TCP address)
               - secretRef:
