@@ -29,7 +29,7 @@ spec:
             image:
               # renovate: datasource=docker depName=ghcr.io/linuxserver/emby
               repository: ghcr.io/linuxserver/emby
-              tag: 4.10.3.0-ls314@sha256:c4a09b0defcf0cab1a08021d22dbb64004f6b4140b131604ab56c7f5b2cdd6db
+              tag: 4.10.3.0-ls315@sha256:5d2f672af8fff8b5cae0d8671f51c17cef53b9df0960c29561aca75a413e7a1e
             env:
               TZ: "Europe/Budapest"
               PUID: ${APP_UID}
